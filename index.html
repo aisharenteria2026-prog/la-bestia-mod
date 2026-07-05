@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bestia Mod - Baloncesto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Russo+One&family=Playfair+Display:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 5px;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #0a1628 40%, #1a1a2e 70%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(0, 102, 204, 0.08) 0%, transparent 50%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-2%, -2%) rotate(3deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+            color: #d4af37;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 6rem;
+            text-transform: uppercase;
+            line-height: 1;
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 30%, #d4af37 50%, #b8860b 70%, #d4af37 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: goldShine 4s ease-in-out infinite;
+            text-shadow: none;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.3));
+        }
+
+        @keyframes goldShine {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            letter-spacing: 12px;
+            color: #6b8cbe;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #8899aa;
+            margin-top: 1.5rem;
+            max-width: 600px;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4af37;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: bounceDown 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ========== SECTION GENERAL ========== */
+        .section {
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        .section-tag {
+            font-family: 'Russo One', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Russo One', sans-serif;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .section-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #b0bec5;
+            max-width: 800px;
+            font-weight: 300;
+        }
+
+        /* ========== SECTION 1 - GENERAL (INCREIBLE) ========== */
+        .section-increible {
+            background: linear-gradient(180deg, #0a0a0a 0%, #0d1b2a 50%, #0a0a0a 100%);
+        }
+
+        .section-increible .section-tag {
+            color: #d4af37;
+        }
+
+        .section-increible .section-title {
+            color: #fff;
+        }
+
+        .section-increible .section-title span {
+            color: #d4af37;
+        }
+
+        .increible-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .increible-card {
+            background: linear-gradient(145deg, rgba(13, 27, 42, 0.9), rgba(0, 0, 0, 0.8));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 16px;
+            padding: 35px 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .increible-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #0066cc, #d4af37);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .increible-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .increible-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.1);
+        }
+
+        .increible-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .increible-card h3 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 0.8rem;
+        }
+
+        .increible-card p {
+            color: #8899aa;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* ========== SECTION 2 - HOMBRES ========== */
+        .section-hombres {
+            background: linear-gradient(135deg, #000000 0%, #0a1628 30%, #000d1a 70%, #000000 100%);
+            border-top: 1px solid rgba(0, 102, 204, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .section-hombres .section-tag {
+            color: #0066cc;
+        }
+
+        .section-hombres .section-title {
+            color: #fff;
+        }
+
+        .section-hombres .section-title span {
+            color: #0066cc;
+        }
+
+        .hombres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .hombre-card {
+            background: linear-gradient(160deg, rgba(0, 30, 60, 0.9), rgba(0, 0, 0, 0.95));
+            border: 1px solid rgba(0, 102, 204, 0.2);
+            border-radius: 12px;
+            padding: 40px 30px;
+            position: relative;
+            transition: all 0.4s ease;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+        }
+
+        .hombre-card:hover {
+            border-color: #0066cc;
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 15px 50px rgba(0, 102, 204, 0.15);
+        }
+
+        .hombre-card .number {
+            font-family: 'Russo One', sans-serif;
+            font-size: 3rem;
+            color: rgba(0, 102, 204, 0.15);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+        }
+
+        .hombre-card h3 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .hombre-card h3::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: #0066cc;
+            font-weight: 700;
+        }
+
+        .hombre-card p {
+            color: #8a9bb5;
+            line-height: 1.8;
+            font-size: 0.95rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hombre-card .tip-icon {
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+
+        /* ========== SECTION 3 - MUJERES ========== */
+        .section-mujeres {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 30%, #0d0d1a 60%, #0a0a0a 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .section-mujeres .section-tag {
+            color: #d4af37;
+        }
+
+        .section-mujeres .section-title {
+            color: #fff;
+        }
+
+        .section-mujeres .section-title span {
+            color: #d4af37;
+        }
+
+        .mujeres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .mujer-card {
+            background: linear-gradient(160deg, rgba(30, 10, 30, 0.9), rgba(0, 0, 0, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            padding: 40px 30px;
+            position: relative;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .mujer-card::after {
+            content: '\2726';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: rgba(212, 175, 55, 0.1);
+            font-size: 1.5rem;
+        }
+
+        .mujer-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.1), inset 0 0 30px rgba(212, 175, 55, 0.03);
+        }
+
+        .mujer-card .deco {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: #d4af37;
+            opacity: 0.5;
+        }
+
+        .mujer-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .mujer-card p {
+            color: #b8a9b5;
+            line-height: 1.8;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .mujer-card .diamond {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #d4af37;
+            transform: rotate(45deg);
+            margin: 15px 0;
+        }
+
+        /* ========== CTA FINAL ========== */
+        .section-cta {
+            background: linear-gradient(135deg, #000000, #0d1b2a, #000000);
+            text-align: center;
+            padding: 80px 10%;
+        }
+
+        .section-cta h2 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .section-cta p {
+            color: #8899aa;
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .section-cta .cta-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 16px 50px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #000;
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .section-cta .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        footer p {
+            color: #444;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        footer span {
+            color: #d4af37;
+        }
+
+        /* ========== ASISTENTE FLOTANTE ========== */
+        .assistant-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 30px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .assistant-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .assistant-toggle .notification-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 15px;
+            height: 15px;
+            background: #ff4444;
+            border: 2px solid #000;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+
+        .assistant-panel {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 360px;
+            max-height: 520px;
+            background: linear-gradient(180deg, #0d1b2a, #000000);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 16px;
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            animation: slideUp 0.35s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .assistant-panel.open {
+            display: flex;
+        }
+
+        .assistant-header {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .assistant-header .avatar {
+            width: 38px;
+            height: 38px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .assistant-header .info h4 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 0.95rem;
+            color: #000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .assistant-header .info p {
+            font-size: 0.75rem;
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .assistant-header .close-btn {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #000;
+            font-size: 1.3rem;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .assistant-header .close-btn:hover {
+            opacity: 1;
+        }
+
+        .assistant-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 320px;
+        }
+
+        .assistant-messages .msg {
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            max-width: 85%;
+            animation: msgIn 0.3s ease;
+        }
+
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .assistant-messages .msg.bot {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            color: #ccd;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .assistant-messages .msg.user {
+            background: rgba(0, 102, 204, 0.15);
+            border: 1px solid rgba(0, 102, 204, 0.2);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .assistant-input {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .assistant-input input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .assistant-input input::placeholder {
+            color: #556;
+        }
+
+        .assistant-input input:focus {
+            border-color: #d4af37;
+        }
+
+        .assistant-input button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-family: 'Russo One', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .assistant-input button:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero h2 { font-size: 1rem; letter-spacing: 6px; }
+            .section { padding: 60px 6%; }
+            .section-title { font-size: 2.2rem; }
+            .assistant-panel { width: calc(100vw - 40px); right: 20px; bottom: 100px; max-height: 450px; }
+            .increible-grid { grid-template-columns: 1fr; }
+            .hombres-grid { grid-template-columns: 1fr; }
+            .mujeres-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+        }
+
+        /* typing indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 12px 16px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: #d4af37;
+            border-radius: 50%;
+            animation: typing 1.2s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-8px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">&#9733; Elite Training &#9733;</div>
+            <h1>La Bestia Mod</h1>
+            <h2>Baloncesto Sin Límites</h2>
+            <p>Descubre el deporte más apasionante del mundo. Supera tus límites, domina la cancha y conviértete en la mejor versión de ti mismo.</p>
+        </div>
+        <div class="hero-scroll">&#8595; Desliza</div>
+    </section>
+
+    <!-- ===== INCREIBLE ===== -->
+    <section class="section section-increible">
+        <div class="section-tag">&#9733; La Grandeza</div>
+        <h2 class="section-title">&#191;Por qu&eacute; el baloncesto es <span>INCRE&Iacute;BLE</span>?</h2>
+        <p class="section-text">
+            El baloncesto no es solo un deporte, es una forma de vida. Cada drible, cada tiro, cada jugada te empuja a ser mejor.
+            No importa tu altura, tu g&eacute;nero o tu origen: en la cancha todos tienen la oportunidad de brillar.
+            Es velocidad, estrategia, fuerza y coraz&oacute;n fundidos en un solo instante.
+        </p>
+        <div class="increible-grid">
+            <div class="increible-card">
+                <div class="icon">&#9977;</div>
+                <h3>Pasi&oacute;n Pura</h3>
+                <p>La emoci&oacute;n de un partido apretado, el sonido de la red, el rugido de la cancha. No hay nada igual.</p>
+            </div>
+            <div class="increible-card">
+                <div class="icon">&#9889;</div>
+                <h3>Velocidad &Eacute;pica</h3>
+                <p>Transiciones r&aacute;pidas, contraataques fulminantes. Cada segundo cuenta y cambia el destino del juego.</p>
+            </div>
+            <div class="increible-card">
+                <div class="icon">&#129309;</div>
+                <h3>Trabajo en Equipo</h3>
+                <p>5 jugadores, un solo objetivo. La confianza y la qu&iacute;mica elevan el juego a otro nivel.</p>
+            </div>
+            <div class="increible-card">
+                <div class="icon">&#127936;</div>
+                <h3>Superaci&oacute;n Constante</h3>
+                <p>Cada derrota es una lecci&oacute;n. Cada victoria, un escal&oacute;n. Siempre hay algo nuevo que mejorar.</p>
+            </div>
+            <div class="increible-card">
+                <div class="icon">&#127775;</div>
+                <h3>Estilo &Uacute;nico</h3>
+                <p>Tu forma de jugar dice qui&eacute;n eres. Crea tu propio legado con cada movimiento en la cancha.</p>
+            </div>
+            <div class="increible-card">
+                <div class="icon">&#127942;</div>
+                <h3>Grandeza Compartida</h3>
+                <p>Desde leyendas hasta rookies, todos forman parte de una hermandad que trasciende generaciones.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOMBRES ===== -->
+    <section class="section section-hombres">
+        <div class="section-tag">&#9879; Mentalidad &Eacute;lite</div>
+        <h2 class="section-title">Mejora como <span>BALONCESTISTA</span></h2>
+        <p class="section-text">
+            El baloncesto masculino exige poder, resistencia y una mentalidad de acero. Forja tu cuerpo y tu mente para dominar cada aspecto del juego.
+        </p>
+        <div class="hombres-grid">
+            <div class="hombre-card">
+                <span class="number">01</span>
+                <h3><span class="tip-icon">&#9878;</span>Fuerza Explosiva</h3>
+                <p>Trabaja sentadillas y peso muerto para potenciar tu salto vertical. Unos cu&aacute;driceps y gl&uacute;teos fuertes son la base para volar hacia el aro. Combina con ejercicios pliom&eacute;tricos como saltos al caj&oacute;n.</p>
+            </div>
+            <div class="hombre-card">
+                <span class="number">02</span>
+                <h3><span class="tip-icon">&#127937;</span>Resistencia &Aacute;cida</h3>
+                <p>Corre intervalos de alta intensidad (HIIT) para mantener tu nivel en el &uacute;ltimo cuarto. El baloncesto se gana en los minutos finales, cuando todos est&aacute;n cansados menos t&uacute;.</p>
+            </div>
+            <div class="hombre-card">
+                <span class="number">03</span>
+                <h3><span class="tip-icon">&#127919;</span>Precisi&oacute;n Letal</h3>
+                <p>500 tiros diarios desde diferentes posiciones. No solo tires, registra tu porcentaje. Un tirador &eacute;lite no nace, se construye con repeticiones conscientes.</p>
+            </div>
+            <div class="hombre-card">
+                <span class="number">04</span>
+                <h3><span class="tip-icon">&#128170;</span>Defensa &Eacute;lite</h3>
+                <p>Trabaja el juego de pies con escaleras de agilidad. Una defensa asfixiante desmoraliza al rival. Aprende a leer las intenciones del atacante antes de que ejecute.</p>
+            </div>
+            <div class="hombre-card">
+                <span class="number">05</span>
+                <h3><span class="tip-icon">&#129504;</span>Liderazgo en Cancha</h3>
+                <p>Habla en cada jugada. Organiza a tu equipo. Un l&iacute;der no solo juega bien, hace que los que est&aacute;n a su lado jueguen mejor. La confianza se contagia.</p>
+            </div>
+            <div class="hombre-card">
+                <span class="number">06</span>
+                <h3><span class="tip-icon">&#128200;</span>IQ de Baloncesto</h3>
+                <p>Estudia partidos, analiza jugadas, aprende sistemas ofensivos y defensivos. La inteligencia de juego separa a los buenos de los inolvidables.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MUJERES ===== -->
+    <section class="section section-mujeres">
+        <div class="section-tag">&#10022; Poder &amp; Gracia</div>
+        <h2 class="section-title">Mejora como <span>BALONCESTISTA</span></h2>
+        <p class="section-text">
+            El baloncesto femenino combina elegancia, inteligencia y una determinaci&oacute;n inquebrantable. Eleva tu juego con t&eacute;cnica fina y una mentalidad de campeona.
+        </p>
+        <div class="mujeres-grid">
+            <div class="mujer-card">
+                <span class="deco">&#9670;</span>
+                <h3>T&eacute;cnica de Base</h3>
+                <div class="diamond"></div>
+                <p>Domina el bote con ambos manos antes que nada. Haz ejercicios de drible con conos y sin mirar el bal&oacute;n. Una base s&oacute;lida te permitir&aacute; ejecutar cualquier jugada con fluidez.</p>
+            </div>
+            <div class="mujer-card">
+                <span class="deco">&#9670;</span>
+                <h3>Agilidad &amp; Rapidez</h3>
+                <div class="diamond"></div>
+                <p>Trabaja cambios de direcci&oacute;n y arrancadas explosivas. Tu velocidad de reacci&oacute;n es tu mejor arma. Usa ejercicios de escalera y conos para afinar tu juego de pies.</p>
+            </div>
+            <div class="mujer-card">
+                <span class="deco">&#9670;</span>
+                <h3>Tiro con Confianza</h3>
+                <div class="diamond"></div>
+                <p>Perfecciona tu mec&aacute;nica de tiro. Rodillas, codo, mu&ntilde;eca. Practica tiros en movimiento y bajo presi&oacute;n. La confianza en tu tiro llega cuando sabes que trabajaste m&aacute;s que todas.</p>
+            </div>
+            <div class="mujer-card">
+                <span class="deco">&#9670;</span>
+                <h3>Visi&oacute;n de Juego</h3>
+                <div class="diamond"></div>
+                <p>Aprende a leer las defensas y anticipar los movimientos de tus compa&ntilde;eras. El pase preciso y en el momento justo desarma cualquier defensa. Juega con la cabeza arriba siempre.</p>
+            </div>
+            <div class="mujer-card">
+                <span class="deco">&#9670;</span>
+                <h3>Fortaleza Mental</h3>
+                <div class="diamond"></div>
+                <p>Desarrolla una mentalidad de acero. Visualiza tus jugadas, controla la presi&oacute;n y transforma los errores en aprendizaje. La grandeza no es no caer, es levantarse cada vez.</p>
+            </div>
+            <div class="mujer-card">
+                <span class="deco">&#9670;</span>
+                <h3>Juego en Equipo</h3>
+                <div class="diamond"></div>
+                <p>Construye qu&iacute;mica con tus compa&ntilde;eras dentro y fuera de la cancha. El baloncesto femenino brilla cuando hay confianza, comunicaci&oacute;n y cada una aporta lo mejor de s&iacute;.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section-cta">
+        <h2>&#191;Listo para ser una Bestia?</h2>
+        <p>El camino hacia la grandeza comienza hoy. Entrena con pasi&oacute;n, juega con orgullo y nunca dejes de mejorar.</p>
+        <button class="cta-button" onclick="document.querySelector('.hero').scrollIntoView({behavior:'smooth'})">&#916; Volver al Inicio</button>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p><span>La Bestia Mod</span> &copy; 2026 &mdash; Hecho para los que viven el baloncesto</p>
+    </footer>
+
+    <!-- ===== ASISTENTE FLOTANTE ===== -->
+    <button class="assistant-toggle" id="assistantToggle" onclick="toggleAssistant()">
+        &#128172;
+        <span class="notification-dot" id="notifDot"></span>
+    </button>
+
+    <div class="assistant-panel" id="assistantPanel">
+        <div class="assistant-header">
+            <div class="avatar">&#127936;</div>
+            <div class="info">
+                <h4>Asistente Bestia</h4>
+                <p>Tu gu&iacute;a en la cancha</p>
+            </div>
+            <button class="close-btn" onclick="toggleAssistant()">&times;</button>
+        </div>
+        <div class="assistant-messages" id="assistantMessages">
+            <div class="msg bot">&#161;Hola! Soy tu asistente personal de <strong>La Bestia Mod</strong>. Estoy aqu&iacute; para guiarte en esta p&aacute;gina. &#191;Qu&eacute; quieres saber?</div>
+        </div>
+        <div class="assistant-input">
+            <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        const assistantMessages = document.getElementById('assistantMessages');
+        const notifDot = document.getElementById('notifDot');
+
+        const botResponses = {
+            'hombre': 'Para mejorar como baloncestista hombre enf&oacute;cate en: fuerza explosiva (sentadillas, pliometr&iacute;a), resistencia HIIT, 500 tiros diarios, defensa &eacute;lite con juego de pies, liderazgo en cancha y estudiar IQ de baloncesto. Todo est&aacute; en la secci&oacute;n azul.',
+            'mujer': 'Para mejorar como baloncestista mujer trabaja: t&eacute;cnica de base con ambos manos, agilidad con cambios de direcci&oacute;n, mec&aacute;nica de tiro perfecta, visi&oacute;n de juego con pases precisos, fortaleza mental y juego en equipo. Lo encuentras en la secci&oacute;n dorada.',
+            'increible': 'El baloncesto es incre&iacute;ble porque combina pasi&oacute;n, velocidad, trabajo en equipo, superaci&oacute;n constante, estilo &uacute;nico y grandeza compartida. Es un deporte que transforma vidas. Explora la primera secci&oacute;n.',
+            'ejercicio': 'Algunos ejercicios clave: sentadillas y saltos al caj&oacute;n para salto vertical, escalera de agilidad para pies, tiros desde 5 posiciones, y ejercicios de drible con conos. La constancia es la clave.',
+            'defensa': 'Defensa &eacute;lite: mantente en posici&oacute;n baja, brazos activos, juego de pies r&aacute;pido. Estudia al atacante y anticipa sus movimientos. La defensa gana campeonatos.',
+            'salto': 'Para aumentar tu salto vertical: sentadillas profundas, peso muerto rumano, saltos al caj&oacute;n, saltos con contramovimiento. Haz 3 sesiones por semana combinando fuerza y pliometr&iacute;a.',
+            'entrenamiento': 'Un buen plan: fuerza 3x/semana, tiro diario 30 min, condici&oacute;n HIIT 2x/semana, juego en cancha 2x/semana. Descansa bien y come limpio.',
+            'dieta': 'Nutrici&oacute;n: alta en prote&iacute;na (pollo, pescado, huevos), carbohidratos complejos (avena, arroz integral), grasas saludables (aguacate, nueces). Hidr&aacute;tate bien y evita az&uacute;cares procesados.',
+            'gracias': '&#161;De nada! Sigue entrenando duro. Recuerda: la grandeza no se regala, se construye. &#191;Algo m&aacute;s en lo que pueda ayudarte?',
+            'hola': '&#161;Hola! &#191;Listo para aprender y mejorar tu juego? Puedo ayudarte con consejos de entrenamiento, defensa, salto, nutrici&oacute;n o guiarte por las secciones de la p&aacute;gina.',
+            'default': '&#161;Buena pregunta! Explora las secciones de la p&aacute;gina: al inicio ver&aacute;s por qu&eacute; el baloncesto es incre&iacute;ble, luego la secci&oacute;n azul para hombres y la dorada para mujeres. O dime algo espec&iacute;fico: "hombre", "mujer", "ejercicio", "defensa", "salto", "entrenamiento", "dieta".'
+        };
+
+        function toggleAssistant() {
+            const panel = document.getElementById('assistantPanel');
+            panel.classList.toggle('open');
+            notifDot.style.display = 'none';
+            if (panel.classList.contains('open')) {
+                document.getElementById('chatInput').focus();
+            }
+        }
+
+        function addMessage(text, type) {
+            const msg = document.createElement('div');
+            msg.className = 'msg ' + type;
+            msg.innerHTML = text;
+            assistantMessages.appendChild(msg);
+            assistantMessages.scrollTop = assistantMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            const typing = document.createElement('div');
+            typing.className = 'typing-indicator';
+            typing.id = 'typingIndicator';
+            typing.innerHTML = '<span></span><span></span><span></span>';
+            assistantMessages.appendChild(typing);
+            assistantMessages.scrollTop = assistantMessages.scrollHeight;
+        }
+
+        function removeTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        function getResponse(input) {
+            const lower = input.toLowerCase().trim();
+            if (lower.includes('hombre') || lower.includes('masculino') || lower.includes('chico')) return botResponses['hombre'];
+            if (lower.includes('mujer') || lower.includes('femenino') || lower.includes('chica')) return botResponses['mujer'];
+            if (lower.includes('incre') || lower.includes('genial') || lower.includes('mejor deporte')) return botResponses['increible'];
+            if (lower.includes('ejercicio') || lower.includes('rutina')) return botResponses['ejercicio'];
+            if (lower.includes('defensa') || lower.includes('defender')) return botResponses['defensa'];
+            if (lower.includes('salto') || lower.includes('vertical') || lower.includes('brincar')) return botResponses['salto'];
+            if (lower.includes('entrena') || lower.includes('training') || lower.includes('plan')) return botResponses['entrenamiento'];
+            if (lower.includes('dieta') || lower.includes('comer') || lower.includes('nutrici') || lower.includes('aliment')) return botResponses['dieta'];
+            if (lower.includes('gracias') || lower.includes('thanks') || lower.includes('thank')) return botResponses['gracias'];
+            if (lower.includes('hola') || lower.includes('buenas') || lower.includes('hey') || lower.includes('que tal')) return botResponses['hola'];
+            return botResponses['default'];
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            input.value = '';
+
+            showTyping();
+            const delay = 600 + Math.random() * 900;
+
+            setTimeout(() => {
+                removeTyping();
+                const response = getResponse(text);
+                addMessage(response, 'bot');
+            }, delay);
+        }
+
+        // Auto-open assistant on first visit
+        setTimeout(() => {
+            toggleAssistant();
+        }, 2000);
+    </script>
+</body>
+</html>
